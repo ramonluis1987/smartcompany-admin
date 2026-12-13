@@ -195,8 +195,8 @@ export function ArticleForm({ article }: { article?: Article }) {
           <Card title="Publicación">
             <div className="space-y-4">
               <Select label="Estado" value={f.status} onChange={(v) => set('status', v)} options={[{ value: 'draft', label: 'Borrador (no visible)' }, { value: 'published', label: 'Publicado' }]} />
-              <Field label="Fecha de publicación" hint="Vacía = ahora, al publicar.">
-                {(id) => <input id={id} type="datetime-local" value={f.publishedAt} onChange={(e) => set('publishedAt', e.target.value)} className="input" />}
+              <Field label="Fecha de publicación" hint="Vacía = ahora, al publicar." error={errors.publishedAt}>
+                {(id) => <input id={id} type="datetime-local" min="2000-01-01T00:00" max="2099-12-31T23:59" value={f.publishedAt} onChange={(e) => set('publishedAt', e.target.value)} className="input" />}
               </Field>
               <Switch label="Destacado" hint="Marca la guía como destacada." checked={f.featured} onChange={(v) => set('featured', v)} />
             </div>
