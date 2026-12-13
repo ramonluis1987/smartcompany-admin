@@ -347,16 +347,22 @@ export const fieldErrors = (err: unknown) => (err instanceof ApiError ? err.fiel
 export function Pager({ page, total, limit, onPage }: { page: number; total: number; limit: number; onPage: (p: number) => void }) {
   const pages = Math.max(1, Math.ceil(total / limit))
   return (
-    <div className="mt-4 flex items-center justify-between text-[13px] text-muted">
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
       <span>
         {total.toLocaleString('es-EC')} {total === 1 ? 'registro' : 'registros'} · página {page} de {pages}
       </span>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" disabled={page <= 1} onClick={() => onPage(1)}>
+          «<span className="max-sm:sr-only">Primera</span>
+        </Button>
         <Button size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>
           ← Anterior
         </Button>
         <Button size="sm" disabled={page >= pages} onClick={() => onPage(page + 1)}>
           Siguiente →
+        </Button>
+        <Button size="sm" disabled={page >= pages} onClick={() => onPage(pages)}>
+          <span className="max-sm:sr-only">Última</span>»
         </Button>
       </div>
     </div>
